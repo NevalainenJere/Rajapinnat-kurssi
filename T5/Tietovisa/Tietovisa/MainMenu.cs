@@ -67,20 +67,10 @@ namespace Tietovisa
                     var quizInfo = JsonSerializer.Deserialize<QuizInfo>(json);
                     var quizInfoString = quizInfo?.ToString();
 
-                    if (questionType == "multiple")
-                    {
-                        QuizMultipleChoice quiz = new(quizInfo, numberOfQuestionsInt);
+                        Quiz quiz = new(quizInfo, numberOfQuestionsInt);
                         quiz.Show();
                         quiz.FormClosed += (_, _) => Show();
                         Hide();
-                    }
-                    else if (questionType == "boolean")
-                    {
-                        QuizBoolean quiz = new(quizInfo, numberOfQuestionsInt);
-                        quiz.Show();
-                        quiz.FormClosed += (_, _) => Show();
-                        Hide();
-                    }
                 }
                 else
                 {

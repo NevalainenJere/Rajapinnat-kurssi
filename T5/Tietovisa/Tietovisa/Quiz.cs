@@ -10,11 +10,12 @@ namespace Tietovisa
 {
     public partial class Quiz : Form
     {
-        string correct = "correct";
-        string incorrect = "incorrect";
+        const string correct = "correct";
+        const string incorrect = "incorrect";
         string correctAnswer;
         string userAnswer;
-        int sustain = 0;
+        int currentQuestionIndex = 0;
+        Result currentInfo = new();
 
         public Quiz(QuizInfo quizInfo, int questionCount)
         {
@@ -22,78 +23,64 @@ namespace Tietovisa
 
             userAnswer = "none";
 
-            if (userAnswer == "none")
-            {
-
-            }
-            else if (userAnswer != "none") 
-            {
-                for (int i = 0; i < questionCount; i++)
-                {
-                    var currentInfo = quizInfo.results[i];
-                    string currentQuestion = quizInfo.results[i].question;
+                    var currentInfo = quizInfo.results[currentQuestionIndex];
+                    string currentQuestion = quizInfo.results[currentQuestionIndex].question;
                     labelQuestion.Text = currentQuestion;
-                    sustain = 0;
 
-                    AnswerValidation(currentInfo, sustain);
-                }
-            }
-            labelQuestion.Text = "Quiz finished.";
+                    //AnswerValidation(currentInfo, sustain);
         }
 
-        private async void AnswerValidation(Result currentInfo, int sustain)
+        private async void AnswerValidation(Result currentInfo)
         {
-            await AwaitedValidation(currentInfo, sustain);
+            await AwaitedValidation(currentInfo);
         }
 
-        private async Task AwaitedValidation(Result currentInfo, int sustain)
+        private async Task AwaitedValidation(Result currentInfo)
         {
-            while (sustain == 0)
-            {
                 if (currentInfo.correct_answer == "true")
                 {
                     correctAnswer = "true";
                     if (correctAnswer == userAnswer)
                     {
                         labelQuestion.Text = "Correct :)";
+                        currentQuestionIndex++;
                         await Task.Delay(1000);
-                        sustain = 1;
                     }
                     else
                     {
                         labelQuestion.Text = "INCORRECT!!";
+                        currentQuestionIndex++;
                         await Task.Delay(1000);
-                        sustain = 1;
                     }
-                }
+                    }
                 else if (currentInfo.correct_answer == "false")
-                {
+                    {
                     correctAnswer = "false";
                     if (correctAnswer == userAnswer)
                     {
                         labelQuestion.Text = "Correct :)";
+                        currentQuestionIndex++;
                         await Task.Delay(1000);
-                        sustain = 1;
                     }
                     else
                     {
                         labelQuestion.Text = "INCORRECT!!";
+                        currentQuestionIndex++;
                         await Task.Delay(1000);
-                        sustain = 1;
                     }
                 }
-                else continue;
-            }
         }
 
         private async void buttonTrue_Click(object sender, EventArgs e)
         {
             userAnswer = "true";
+            AnswerValidation(currentInfo);
         }
 
         private async void buttonFalse_Click(object sender, EventArgs e)
         {
             userAnswer = "false";
+            AnswerValidation(currentInfo);
         }
     }
 }
