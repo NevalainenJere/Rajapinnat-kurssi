@@ -165,6 +165,7 @@ namespace Tietovisa
                 {
                     MessageBox.Show("Hähh?");
                 }
+                comboBoxNumberOfQuestions.Refresh();
             }
         }
 
