@@ -1,6 +1,6 @@
 ﻿namespace Tietovisa
 {
-    partial class QuizBoolean
+    partial class Quiz
     {
         /// <summary>
         /// Required designer variable.

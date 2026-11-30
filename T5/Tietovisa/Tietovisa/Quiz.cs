@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace Tietovisa
 {
-    public partial class QuizBoolean : Form
+    public partial class Quiz : Form
     {
         string correct = "correct";
         string incorrect = "incorrect";
@@ -16,7 +16,7 @@ namespace Tietovisa
         string userAnswer;
         int sustain = 0;
 
-        public QuizBoolean(QuizInfo quizInfo, int questionCount)
+        public Quiz(QuizInfo quizInfo, int questionCount)
         {
             InitializeComponent();
 
