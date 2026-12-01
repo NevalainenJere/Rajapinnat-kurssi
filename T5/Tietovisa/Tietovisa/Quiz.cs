@@ -10,8 +10,6 @@ namespace Tietovisa
 {
     public partial class Quiz : Form
     {
-        const string correct = "correct";
-        const string incorrect = "incorrect";
         string correctAnswer;
         string userAnswer;
         string currentQuestion;
@@ -22,13 +20,14 @@ namespace Tietovisa
         {
             InitializeComponent();
 
-            userAnswer = "none";
+            QuestionSetter(quizInfo);
+        }
 
-                    currentInfo = quizInfo.results[currentQuestionIndex];
-                    string currentQuestion = quizInfo.results[currentQuestionIndex].question;
-                    labelQuestion.Text = currentQuestion;
-
-                    //AnswerValidation(currentInfo, sustain);
+        private void QuestionSetter(QuizInfo quizInfo)
+        {
+            currentInfo = quizInfo.results[currentQuestionIndex];
+            currentQuestion = quizInfo.results[currentQuestionIndex].question;
+            labelQuestion.Text = currentQuestion;
         }
 
         private async void AnswerValidation(Result currentInfo)
@@ -38,43 +37,48 @@ namespace Tietovisa
 
         private async Task AwaitedValidation(Result currentInfo)
         {
-                if (currentInfo.correct_answer == "True")
+            if (currentInfo.correct_answer == "True")
+            {
+                correctAnswer = "true";
+                if (correctAnswer == userAnswer)
                 {
-                    correctAnswer = "true";
-                    if (correctAnswer == userAnswer)
-                    {
-                        labelQuestion.Text = "Correct :)";
-                        currentQuestionIndex++;
-                        await Task.Delay(1000);
-                        labelQuestion.Text = currentQuestion;
+                    labelQuestion.Text = "Correct :)";
+                    currentQuestionIndex++;
+                    //await Task.Delay(1000);
+                    Thread.Sleep(1000);
+                    QuestionSetter(currentInfo)
+                    labelQuestion.Text = currentQuestion;
 
-                    }   
-                    else
-                    {
-                        labelQuestion.Text = "INCORRECT!!";
-                        currentQuestionIndex++;
-                        await Task.Delay(1000);
-                        labelQuestion.Text = currentQuestion;
-                    }
                 }
-                else if (currentInfo.correct_answer == "False")
-                    {
-                    correctAnswer = "false";
-                    if (correctAnswer == userAnswer)
-                    {
-                        labelQuestion.Text = "Correct :)";
-                        currentQuestionIndex++;
-                        await Task.Delay(1000);
-                        labelQuestion.Text = currentQuestion;
-                    }
-                    else
-                    {
-                        labelQuestion.Text = "INCORRECT!!";
-                        currentQuestionIndex++;
-                        await Task.Delay(1000);
-                        labelQuestion.Text = currentQuestion;
-                    }
+                else
+                {
+                    labelQuestion.Text = "INCORRECT!!";
+                    currentQuestionIndex++;
+                    //await Task.Delay(1000);
+                    Thread.Sleep(1000);
+                    labelQuestion.Text = currentQuestion;
                 }
+            }
+            else if (currentInfo.correct_answer == "False")
+            {
+                correctAnswer = "false";
+                if (correctAnswer == userAnswer)
+                {
+                    labelQuestion.Text = "Correct :)";
+                    currentQuestionIndex++;
+                    //await Task.Delay(1000);
+                    Thread.Sleep(1000);
+                    labelQuestion.Text = currentQuestion;
+                }
+                else
+                {
+                    labelQuestion.Text = "INCORRECT!!";
+                    currentQuestionIndex++;
+                    //await Task.Delay(1000);
+                    Thread.Sleep(1000);
+                    labelQuestion.Text = currentQuestion;
+                }
+            }
         }
 
         private void buttonTrue_Click(object sender, EventArgs e)
