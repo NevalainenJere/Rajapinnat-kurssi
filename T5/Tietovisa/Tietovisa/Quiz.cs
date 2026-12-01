@@ -1,96 +1,173 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-
+﻿
 namespace Tietovisa
 {
     public partial class Quiz : Form
     {
+        readonly string correctDisplay = "Correct! :)";
+        readonly string incorrectDisplay = "Incorrect.. :/";
         string correctAnswer;
         string userAnswer;
         string currentQuestion;
         int currentQuestionIndex = 0;
+        QuizInfo quizInfo;
         Result currentInfo = new();
+        List<string> allAnswerOptions;
+        Button button1 = new();
+        Button button2 = new();
+        Button button3 = new();
+        Button button4 = new();
 
         public Quiz(QuizInfo quizInfo, int questionCount)
         {
             InitializeComponent();
 
-            QuestionSetter(quizInfo);
+            InitialQuestionSetter(quizInfo);
+            ButtonSetter(quizInfo);
         }
 
-        private void QuestionSetter(QuizInfo quizInfo)
+        private void ButtonSetter(QuizInfo quizInfo)
         {
+            if (currentInfo.type == "boolean")
+            {
+
+                button1.Location = new Point(100, 300);
+                button2.Location = new Point(600, 300);
+
+                button1.Text = allAnswerOptions[0];
+                button2.Text = allAnswerOptions[1];
+
+                button1.Size = new Size(100, 50);
+                button2.Size = new Size(100, 50);
+
+                this.Controls.Add(button1);
+                this.Controls.Add(button2);
+
+                button1.Click += button_Click;
+                button2.Click += button_Click;
+            }
+            else
+            {
+                button1.Location = new Point(100, 300);
+                button2.Location = new Point(600, 300);
+                button3.Location = new Point(100, 420);
+                button4.Location = new Point(600, 420);
+
+                button1.Text = allAnswerOptions[0];
+                button2.Text = allAnswerOptions[1];
+                button3.Text = allAnswerOptions[2];
+                button4.Text = allAnswerOptions[3];
+
+                button1.Size = new Size(100, 50);
+                button2.Size = new Size(100, 50);
+                button3.Size = new Size(100, 50);
+                button4.Size = new Size(100, 50);
+
+                this.Controls.Add(button1);
+                this.Controls.Add(button2);
+                this.Controls.Add(button3);
+                this.Controls.Add(button4);
+
+                button1.Click += button_Click;
+                button2.Click += button_Click;
+                button3.Click += button_Click;
+                button4.Click += button_Click;
+
+            }
+        }
+
+        private void InitialQuestionSetter(QuizInfo quizInfos)
+        {
+            quizInfo = quizInfos;
             currentInfo = quizInfo.results[currentQuestionIndex];
-            currentQuestion = quizInfo.results[currentQuestionIndex].question;
+            currentQuestion = currentInfo.question;
+            allAnswerOptions = currentInfo.incorrect_answers.ToList<string>();
+            allAnswerOptions.Add(currentInfo.correct_answer);
             labelQuestion.Text = currentQuestion;
         }
 
-        private async void AnswerValidation(Result currentInfo)
+        private async void AnswerValidation()
         {
-            await AwaitedValidation(currentInfo);
+            await AwaitedValidation();
         }
 
-        private async Task AwaitedValidation(Result currentInfo)
+        private async Task AwaitedValidation()
         {
-            if (currentInfo.correct_answer == "True")
-            {
-                correctAnswer = "true";
-                if (correctAnswer == userAnswer)
-                {
-                    labelQuestion.Text = "Correct :)";
-                    currentQuestionIndex++;
-                    //await Task.Delay(1000);
-                    Thread.Sleep(1000);
-                    QuestionSetter(currentInfo)
-                    labelQuestion.Text = currentQuestion;
+            correctAnswer = currentInfo.correct_answer;
 
-                }
-                else
-                {
-                    labelQuestion.Text = "INCORRECT!!";
-                    currentQuestionIndex++;
-                    //await Task.Delay(1000);
-                    Thread.Sleep(1000);
-                    labelQuestion.Text = currentQuestion;
-                }
-            }
-            else if (currentInfo.correct_answer == "False")
+            if (correctAnswer == userAnswer) // correct answer
             {
-                correctAnswer = "false";
-                if (correctAnswer == userAnswer)
-                {
-                    labelQuestion.Text = "Correct :)";
-                    currentQuestionIndex++;
-                    //await Task.Delay(1000);
-                    Thread.Sleep(1000);
-                    labelQuestion.Text = currentQuestion;
-                }
-                else
-                {
-                    labelQuestion.Text = "INCORRECT!!";
-                    currentQuestionIndex++;
-                    //await Task.Delay(1000);
-                    Thread.Sleep(1000);
-                    labelQuestion.Text = currentQuestion;
-                }
+                labelQuestion.Text = correctDisplay;
+                await ShowNextQuestion();
+            }
+            else // incorrect answer
+            {
+                labelQuestion.Text = incorrectDisplay;
+                await ShowNextQuestion();
             }
         }
 
-        private void buttonTrue_Click(object sender, EventArgs e)
+        private async Task ShowNextQuestion()
         {
-            userAnswer = "true";
-            AnswerValidation(currentInfo);
+            ButtonFreeze();
+            await Task.Delay(1000);
+            ButtonUnFreeze();
+
+            if (currentQuestionIndex == quizInfo.results.Count() - 1)
+            {
+                this.Close();
+                return;
+            }
+
+            currentQuestionIndex++;
+
+            currentInfo = quizInfo.results[currentQuestionIndex];
+
+            ButtonAnswerSetter();
+
+            currentQuestion = currentInfo.question;
+            labelQuestion.Text = currentQuestion;
+            return;
         }
 
-        private void buttonFalse_Click(object sender, EventArgs e)
+        private void button_Click(object sender, EventArgs e)
         {
-            userAnswer = "false";
-            AnswerValidation(currentInfo);
+            var button = (Button)sender;
+            userAnswer = button.Text;
+            AnswerValidation();
+        }
+
+        private void ButtonFreeze()
+        {
+            button1.Enabled = false;
+            button2.Enabled = false;
+            button3.Enabled = false;
+            button4.Enabled = false;
+        }
+
+        private void ButtonUnFreeze()
+        {
+            button1.Enabled = true;
+            button2.Enabled = true;
+            button3.Enabled = true;
+            button4.Enabled = true;
+        }
+        private void ButtonAnswerSetter()
+        {
+            allAnswerOptions = currentInfo.incorrect_answers.ToList<string>();
+            allAnswerOptions.Add(currentInfo.correct_answer);
+
+            if (currentInfo.type == "boolean")
+            {
+                button1.Text = allAnswerOptions[0];
+                button2.Text = allAnswerOptions[1];
+            }
+            else
+            {
+                button1.Text = allAnswerOptions[0];
+                button2.Text = allAnswerOptions[1];
+                button3.Text = allAnswerOptions[2];
+                button4.Text = allAnswerOptions[3];
+            }
         }
     }
 }

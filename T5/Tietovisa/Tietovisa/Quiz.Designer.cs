@@ -28,59 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            buttonTrue = new Button();
-            buttonFalse = new Button();
             labelQuestion = new Label();
             SuspendLayout();
-            // 
-            // buttonTrue
-            // 
-            buttonTrue.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            buttonTrue.Location = new Point(46, 398);
-            buttonTrue.Name = "buttonTrue";
-            buttonTrue.Size = new Size(423, 157);
-            buttonTrue.TabIndex = 0;
-            buttonTrue.Text = "TRUE";
-            buttonTrue.UseVisualStyleBackColor = true;
-            buttonTrue.Click += buttonTrue_Click;
-            // 
-            // buttonFalse
-            // 
-            buttonFalse.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            buttonFalse.Location = new Point(608, 398);
-            buttonFalse.Name = "buttonFalse";
-            buttonFalse.Size = new Size(423, 157);
-            buttonFalse.TabIndex = 0;
-            buttonFalse.Text = "FALSE";
-            buttonFalse.UseVisualStyleBackColor = true;
-            buttonFalse.Click += buttonFalse_Click;
             // 
             // labelQuestion
             // 
             labelQuestion.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelQuestion.Location = new Point(46, 112);
+            labelQuestion.Location = new Point(37, 90);
+            labelQuestion.Margin = new Padding(2, 0, 2, 0);
             labelQuestion.Name = "labelQuestion";
-            labelQuestion.Size = new Size(985, 123);
+            labelQuestion.Size = new Size(788, 98);
             labelQuestion.TabIndex = 1;
             labelQuestion.Text = "ACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT ";
             // 
-            // QuizBoolean
+            // Quiz
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1086, 650);
+            ClientSize = new Size(869, 520);
             Controls.Add(labelQuestion);
-            Controls.Add(buttonFalse);
-            Controls.Add(buttonTrue);
-            Name = "QuizBoolean";
+            Margin = new Padding(2, 2, 2, 2);
+            Name = "Quiz";
             Text = "QuizBoolean";
             ResumeLayout(false);
         }
 
         #endregion
-
-        private Button buttonTrue;
-        private Button buttonFalse;
         private Label labelQuestion;
     }
 }
