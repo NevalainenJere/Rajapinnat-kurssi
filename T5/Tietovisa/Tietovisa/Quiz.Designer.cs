@@ -30,6 +30,7 @@
         {
             labelQuestion = new Label();
             labelPoints = new Label();
+            labelTimeLeft = new Label();
             SuspendLayout();
             // 
             // labelQuestion
@@ -51,11 +52,21 @@
             labelPoints.TabIndex = 2;
             labelPoints.Text = "Points:";
             // 
+            // labelTimeLeft
+            // 
+            labelTimeLeft.AutoSize = true;
+            labelTimeLeft.Location = new Point(55, 37);
+            labelTimeLeft.Name = "labelTimeLeft";
+            labelTimeLeft.Size = new Size(71, 20);
+            labelTimeLeft.TabIndex = 2;
+            labelTimeLeft.Text = "Time left:";
+            // 
             // Quiz
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(869, 520);
+            Controls.Add(labelTimeLeft);
             Controls.Add(labelPoints);
             Controls.Add(labelQuestion);
             Margin = new Padding(2);
@@ -68,5 +79,8 @@
         #endregion
         private Label labelQuestion;
         private Label labelPoints;
+        private System.Windows.Forms.Timer timerQuiz;
+        private System.Windows.Forms.Timer timer1;
+        private Label labelTimeLeft;
     }
 }

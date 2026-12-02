@@ -189,5 +189,17 @@ namespace Tietovisa
             }
             labelPoints.Text = "Points: " + points + "/" + totalPossibleScore;
         }
+        public async Task CountdownTimer()
+        {
+            int i = 30;
+
+            while (i > 30)
+            {
+                labelTimeLeft.Text = "Time left: " + i.ToString();
+                Thread.Sleep(1000);
+                i--;
+            }
+            await ShowNextQuestion();
+        }
     }
 }
