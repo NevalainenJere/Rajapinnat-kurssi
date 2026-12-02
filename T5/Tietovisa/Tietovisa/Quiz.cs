@@ -42,8 +42,8 @@ namespace Tietovisa
                 button1.Text = allAnswerOptions[0];
                 button2.Text = allAnswerOptions[1];
 
-                button1.Size = new Size(100, 50);
-                button2.Size = new Size(100, 50);
+                button1.Size = new Size(150, 100);
+                button2.Size = new Size(150, 100);
 
                 this.Controls.Add(button1);
                 this.Controls.Add(button2);
@@ -63,10 +63,10 @@ namespace Tietovisa
                 button3.Text = allAnswerOptions[2];
                 button4.Text = allAnswerOptions[3];
 
-                button1.Size = new Size(100, 50);
-                button2.Size = new Size(100, 50);
-                button3.Size = new Size(100, 50);
-                button4.Size = new Size(100, 50);
+                button1.Size = new Size(150, 100);
+                button2.Size = new Size(150, 100);
+                button3.Size = new Size(150, 100);
+                button4.Size = new Size(150, 100);
 
                 this.Controls.Add(button1);
                 this.Controls.Add(button2);
