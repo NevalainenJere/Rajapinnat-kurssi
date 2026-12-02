@@ -181,11 +181,15 @@ namespace Tietovisa
         {
             difficulty = comboBoxDifficulty.SelectedItem.ToString().ToLower();
             await ComboBoxItemFetch();
+            comboBoxNumberOfQuestions.Refresh();
+            comboBoxNumberOfQuestions.ResetText();
         }
 
         private async void comboBoxCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
             await ComboBoxItemFetch();
+            comboBoxNumberOfQuestions.Refresh();
+            comboBoxNumberOfQuestions.ResetText();
         }
     }
 }

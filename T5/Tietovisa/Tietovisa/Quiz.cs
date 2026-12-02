@@ -1,4 +1,6 @@
 ﻿
+using System.Drawing.Text;
+
 namespace Tietovisa
 {
     public partial class Quiz : Form
@@ -10,6 +12,7 @@ namespace Tietovisa
         string currentQuestion;
         int currentQuestionIndex = 0;
         int points = 0;
+        int timeBank = 0;
         int totalPossibleScore;
         QuizInfo quizInfo;
         Result currentInfo = new();
@@ -85,7 +88,11 @@ namespace Tietovisa
             currentQuestion = currentInfo.question;
             allAnswerOptions = currentInfo.incorrect_answers.ToList<string>();
             allAnswerOptions.Add(currentInfo.correct_answer);
+
+            allAnswerOptions = allAnswerOptions.Shuffle().ToList();
+
             labelQuestion.Text = currentQuestion;
+            CountdownTimer();
         }
 
         private async void AnswerValidation()
@@ -117,15 +124,19 @@ namespace Tietovisa
             await Task.Delay(1000);
             ButtonUnFreeze();
 
+            CountdownTimer();
+
             if (currentQuestionIndex == quizInfo.results.Count() - 1)
             {
                 this.Close();
 
                 if (points == totalPossibleScore)
                 {
-                    MessageBox.Show($"Your total score was {points} out of {totalPossibleScore}. Very nice! :)");
+                    MessageBox.Show($"Your total score was {points} out of {totalPossibleScore}. Very nice! :)\r\n\r\n" +
+                    $"The time it took was {timeBank} seconds out of {totalPossibleScore * 30}");
                 }
-                else MessageBox.Show($"Your total score was {points} out of {totalPossibleScore}");
+                else MessageBox.Show($"Your total score was {points} out of {totalPossibleScore}\r\n\r\n" +
+                    $"The time it took was {timeBank} seconds out of {totalPossibleScore * 30}");
 
                 return;
             }
@@ -165,8 +176,11 @@ namespace Tietovisa
         }
         private void ButtonAnswerSetter()
         {
+
             allAnswerOptions = currentInfo.incorrect_answers.ToList<string>();
             allAnswerOptions.Add(currentInfo.correct_answer);
+
+            allAnswerOptions = allAnswerOptions.Shuffle().ToList();
 
             if (currentInfo.type == "boolean")
             {
@@ -193,11 +207,22 @@ namespace Tietovisa
         {
             int i = 30;
 
-            while (i > 30)
+            while (i > -1)
             {
                 labelTimeLeft.Text = "Time left: " + i.ToString();
-                Thread.Sleep(1000);
+                await Task.Delay(1000);
+
                 i--;
+                timeBank++;
+
+                if (labelQuestion.Text == correctDisplay | labelQuestion.Text == incorrectDisplay)
+                {
+                    return;
+                }
+                if (labelTimeLeft.Text == "Time left: 0")
+                {
+                    labelQuestion.Text = "Too slow..";
+                }
             }
             await ShowNextQuestion();
         }
