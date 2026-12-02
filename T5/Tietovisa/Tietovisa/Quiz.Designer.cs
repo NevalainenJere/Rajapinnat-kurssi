@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             labelQuestion = new Label();
+            labelPoints = new Label();
             SuspendLayout();
             // 
             // labelQuestion
@@ -41,19 +42,31 @@
             labelQuestion.TabIndex = 1;
             labelQuestion.Text = "ACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT PLACEHOLDERTEXT ";
             // 
+            // labelPoints
+            // 
+            labelPoints.AutoSize = true;
+            labelPoints.Location = new Point(707, 37);
+            labelPoints.Name = "labelPoints";
+            labelPoints.Size = new Size(51, 20);
+            labelPoints.TabIndex = 2;
+            labelPoints.Text = "Points:";
+            // 
             // Quiz
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(869, 520);
+            Controls.Add(labelPoints);
             Controls.Add(labelQuestion);
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "Quiz";
             Text = "QuizBoolean";
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
         private Label labelQuestion;
+        private Label labelPoints;
     }
 }

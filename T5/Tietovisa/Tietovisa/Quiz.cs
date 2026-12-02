@@ -9,6 +9,8 @@ namespace Tietovisa
         string userAnswer;
         string currentQuestion;
         int currentQuestionIndex = 0;
+        int points = 0;
+        int totalPossibleScore;
         QuizInfo quizInfo;
         Result currentInfo = new();
         List<string> allAnswerOptions;
@@ -23,6 +25,7 @@ namespace Tietovisa
 
             InitialQuestionSetter(quizInfo);
             ButtonSetter(quizInfo);
+            totalPossibleScore = questionCount;
         }
 
         private void ButtonSetter(QuizInfo quizInfo)
@@ -97,11 +100,13 @@ namespace Tietovisa
             if (correctAnswer == userAnswer) // correct answer
             {
                 labelQuestion.Text = correctDisplay;
+                PointCounter();
                 await ShowNextQuestion();
             }
             else // incorrect answer
             {
                 labelQuestion.Text = incorrectDisplay;
+                PointCounter();
                 await ShowNextQuestion();
             }
         }
@@ -115,6 +120,13 @@ namespace Tietovisa
             if (currentQuestionIndex == quizInfo.results.Count() - 1)
             {
                 this.Close();
+
+                if (points == totalPossibleScore)
+                {
+                    MessageBox.Show($"Your total score was {points} out of {totalPossibleScore}. Very nice! :)");
+                }
+                else MessageBox.Show($"Your total score was {points} out of {totalPossibleScore}");
+
                 return;
             }
 
@@ -168,6 +180,14 @@ namespace Tietovisa
                 button3.Text = allAnswerOptions[2];
                 button4.Text = allAnswerOptions[3];
             }
+        }
+        public void PointCounter()
+        {
+            if (labelQuestion.Text == correctDisplay)
+            {
+                points++;
+            }
+            labelPoints.Text = "Points: " + points + "/" + totalPossibleScore;
         }
     }
 }
