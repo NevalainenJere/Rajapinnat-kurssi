@@ -20,7 +20,7 @@ namespace Pelitarjoukset
             var gameInfo = JsonSerializer.Deserialize<GameInfo>(json);
 
             var gameInfoString = gameInfo?.ToString();
-            
+
         }
     }
 }
