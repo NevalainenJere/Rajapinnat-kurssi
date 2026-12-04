@@ -35,23 +35,26 @@
             // 
             // textBoxSearch
             // 
-            textBoxSearch.Location = new Point(64, 62);
+            textBoxSearch.Location = new Point(39, 50);
+            textBoxSearch.Margin = new Padding(2, 2, 2, 2);
             textBoxSearch.Name = "textBoxSearch";
-            textBoxSearch.Size = new Size(623, 31);
+            textBoxSearch.Size = new Size(699, 27);
             textBoxSearch.TabIndex = 0;
             // 
             // flowLayoutPanelResults
             // 
-            flowLayoutPanelResults.Location = new Point(49, 147);
+            flowLayoutPanelResults.Location = new Point(39, 118);
+            flowLayoutPanelResults.Margin = new Padding(2, 2, 2, 2);
             flowLayoutPanelResults.Name = "flowLayoutPanelResults";
-            flowLayoutPanelResults.Size = new Size(1027, 498);
+            flowLayoutPanelResults.Size = new Size(822, 398);
             flowLayoutPanelResults.TabIndex = 1;
             // 
             // buttonSearch
             // 
-            buttonSearch.Location = new Point(785, 62);
+            buttonSearch.Location = new Point(771, 50);
+            buttonSearch.Margin = new Padding(2, 2, 2, 2);
             buttonSearch.Name = "buttonSearch";
-            buttonSearch.Size = new Size(112, 34);
+            buttonSearch.Size = new Size(90, 27);
             buttonSearch.TabIndex = 2;
             buttonSearch.Text = "Search";
             buttonSearch.UseVisualStyleBackColor = true;
@@ -59,12 +62,13 @@
             // 
             // MainMenu
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1129, 697);
+            ClientSize = new Size(903, 558);
             Controls.Add(buttonSearch);
             Controls.Add(flowLayoutPanelResults);
             Controls.Add(textBoxSearch);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "MainMenu";
             Text = "Pelitarjousten seuranta";
             ResumeLayout(false);
