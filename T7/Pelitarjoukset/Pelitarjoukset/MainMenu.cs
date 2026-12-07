@@ -10,41 +10,45 @@ namespace Pelitarjoukset
         public MainMenu()
         {
             InitializeComponent();
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Pelitarjoukset/1.0");
         }
 
         private async void buttonSearch_Click(object sender, EventArgs e)
         {
-                //string search = textBoxSearch.Text.ToLower();
+            string search = textBoxSearch.Text.ToLower();
 
-                //var endpoint = new Uri("https://www.cheapshark.com/api/1.0/games?title=" + textBoxSearch.Text.ToLower());
-                //using var response = await client.GetAsync(endpoint);
-                //var json = await response.Content.ReadAsStringAsync();
-                //var gameInfo = JsonSerializer.Deserialize<GameInfo>(json);
+            var endpoint = new Uri("https://www.cheapshark.com/api/1.0/games?title=" + textBoxSearch.Text.ToLower());
+            using var response = await client.GetAsync(endpoint);
+            var json = await response.Content.ReadAsStringAsync();
+            var gameInfo = JsonSerializer.Deserialize<Properties[]>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
-                //var gameInfoString = gameInfo?.ToString();
+            var gameInfoString = gameInfo?.ToString();
 
-                ////label1.Text = gameInfo.Property[0].SteamAppID;
-                ////label2.Text = gameInfo.Property[1].SteamAppID.ToString();
-                //label3.Text = gameInfo.Property[1].InternalName.ToString();
+            foreach (var property in gameInfo)
+            {
+                label1.Text += property.InternalName;
+            }
 
-                var search = textBoxSearch.Text.Trim();
-                var title = Uri.EscapeDataString(search);
-                var endpoint = new Uri(
-                    $"https://www.cheapshark.com/api/1.0/games?title={title}");
+            //label1.Text = gameInfo?[0].SteamAppID;
 
-                using var response = await client.GetAsync(endpoint);
-                var body = await response.Content.ReadAsStringAsync();
+            //var search = textBoxSearch.Text.Trim();
+            //var title = Uri.EscapeDataString(search);
+            //var endpoint = new Uri(
+            //    $"https://www.cheapshark.com/api/1.0/games?title={title}");
 
-                MessageBox.Show(
-                    $"Requested URL: {response.RequestMessage?.RequestUri}\n" +
-                    $"Status: {(int)response.StatusCode} {response.StatusCode}\n" +
-                    $"Response body: {body}");
+            //using var response = await client.GetAsync(endpoint);
+            //var body = await response.Content.ReadAsStringAsync();
 
-                if (!response.IsSuccessStatusCode)
-                    return;
+            //MessageBox.Show(
+            //    $"Requested URL: {response.RequestMessage?.RequestUri}\n" +
+            //    $"Status: {(int)response.StatusCode} {response.StatusCode}\n" +
+            //    $"Response body: {body}");
 
-                // Deserialize body only after confirming the request succeeded.
-            
+            //if (!response.IsSuccessStatusCode)
+            //    return;
+
+            // Deserialize body only after confirming the request succeeded.
+
         }
     }
 }
