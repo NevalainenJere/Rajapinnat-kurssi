@@ -30,9 +30,7 @@
         {
             textBoxSearch = new TextBox();
             buttonSearch = new Button();
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             SuspendLayout();
             // 
             // textBoxSearch
@@ -54,44 +52,25 @@
             buttonSearch.UseVisualStyleBackColor = true;
             buttonSearch.Click += buttonSearch_Click;
             // 
-            // label1
+            // flowLayoutPanel1
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(392, 215);
-            label1.Name = "label1";
-            label1.Size = new Size(50, 20);
-            label1.TabIndex = 3;
-            label1.Text = "label1";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(387, 272);
-            label2.Name = "label2";
-            label2.Size = new Size(50, 20);
-            label2.TabIndex = 4;
-            label2.Text = "label2";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(400, 338);
-            label3.Name = "label3";
-            label3.Size = new Size(50, 20);
-            label3.TabIndex = 5;
-            label3.Text = "label3";
+            flowLayoutPanel1.FlowDirection = FlowDirection.TopDown;
+            flowLayoutPanel1.Location = new Point(39, 115);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(822, 411);
+            flowLayoutPanel1.TabIndex = 3;
             // 
             // MainMenu
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(903, 558);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
+            Controls.Add(flowLayoutPanel1);
             Controls.Add(buttonSearch);
             Controls.Add(textBoxSearch);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(2);
+            MaximizeBox = false;
             Name = "MainMenu";
             Text = "Pelitarjousten seuranta";
             ResumeLayout(false);
@@ -102,8 +81,6 @@
 
         private TextBox textBoxSearch;
         private Button buttonSearch;
-        private Label label1;
-        private Label label2;
-        private Label label3;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 }

@@ -7,6 +7,7 @@ namespace Pelitarjoukset
     public partial class MainMenu : Form
     {
         private static readonly HttpClient client = new();
+        Properties[] gameInfo;
         public MainMenu()
         {
             InitializeComponent();
@@ -16,7 +17,6 @@ namespace Pelitarjoukset
         private async void buttonSearch_Click(object sender, EventArgs e)
         {
             string search = textBoxSearch.Text.ToLower();
-
             var endpoint = new Uri("https://www.cheapshark.com/api/1.0/games?title=" + textBoxSearch.Text.ToLower());
             using var response = await client.GetAsync(endpoint);
             var json = await response.Content.ReadAsStringAsync();
@@ -24,10 +24,7 @@ namespace Pelitarjoukset
 
             var gameInfoString = gameInfo?.ToString();
 
-            foreach (var property in gameInfo)
-            {
-                label1.Text += property.InternalName;
-            }
+            UpdateGameList();
 
             //label1.Text = gameInfo?[0].SteamAppID;
 
@@ -49,6 +46,20 @@ namespace Pelitarjoukset
 
             // Deserialize body only after confirming the request succeeded.
 
+        }
+        private void UpdateGameList()
+        {
+            for (int i = 0; i < gameInfo.Count(); i++)
+            {
+                Panel panel;
+                panel = new Panel();
+                panel.Name = String.Format("PnlMovie{0}", gameInfo[i].GameID);
+                panel.BackColor = Color.White;
+                panel.Size = new Size(125, 205);
+                panel.Margin = new Padding(10);
+                panel.Tag = gameInfo[i].GameID;
+                flowLayoutPanel1.Controls.Add(panel);
+            }
         }
     }
 }
