@@ -6,6 +6,7 @@ namespace Pelitarjoukset
 {
     public partial class MainMenu : Form
     {
+        private static readonly HttpClient client = new();
         public MainMenu()
         {
             InitializeComponent();
@@ -13,17 +14,37 @@ namespace Pelitarjoukset
 
         private async void buttonSearch_Click(object sender, EventArgs e)
         {
-            var endpoint = "https://www.cheapshark.com/api/1.0/games?title=" + textBoxSearch.Text.ToLower();
-            using var client = new HttpClient();
-            using var response = await client.GetAsync(endpoint);
-            var json = await response.Content.ReadAsStringAsync();
-            var gameInfo = JsonSerializer.Deserialize<GameInfo>(json);
+                //string search = textBoxSearch.Text.ToLower();
 
-            var gameInfoString = gameInfo?.ToString();
+                //var endpoint = new Uri("https://www.cheapshark.com/api/1.0/games?title=" + textBoxSearch.Text.ToLower());
+                //using var response = await client.GetAsync(endpoint);
+                //var json = await response.Content.ReadAsStringAsync();
+                //var gameInfo = JsonSerializer.Deserialize<GameInfo>(json);
 
-            //label1.Text = gameInfo.Property[0].SteamAppID;
-            //label2.Text = gameInfo.Property[1].SteamAppID.ToString();
-            label3.Text = gameInfo.Property[1].InternalName.ToString();
+                //var gameInfoString = gameInfo?.ToString();
+
+                ////label1.Text = gameInfo.Property[0].SteamAppID;
+                ////label2.Text = gameInfo.Property[1].SteamAppID.ToString();
+                //label3.Text = gameInfo.Property[1].InternalName.ToString();
+
+                var search = textBoxSearch.Text.Trim();
+                var title = Uri.EscapeDataString(search);
+                var endpoint = new Uri(
+                    $"https://www.cheapshark.com/api/1.0/games?title={title}");
+
+                using var response = await client.GetAsync(endpoint);
+                var body = await response.Content.ReadAsStringAsync();
+
+                MessageBox.Show(
+                    $"Requested URL: {response.RequestMessage?.RequestUri}\n" +
+                    $"Status: {(int)response.StatusCode} {response.StatusCode}\n" +
+                    $"Response body: {body}");
+
+                if (!response.IsSuccessStatusCode)
+                    return;
+
+                // Deserialize body only after confirming the request succeeded.
+            
         }
     }
 }
