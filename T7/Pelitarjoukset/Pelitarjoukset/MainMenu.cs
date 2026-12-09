@@ -27,7 +27,7 @@ namespace Pelitarjoukset
 
             var gameInfoString = gameInfo?.ToString();
 
-            UpdateGameList(); //alustaa ja luo pelien kuvia ja nimiä varten kokoelman paneeleja
+            UpdateGameList(); // alustaa ja luo pelien kuvia ja nimiä varten kokoelman paneeleja
         }
         private void UpdateGameList()
         {
