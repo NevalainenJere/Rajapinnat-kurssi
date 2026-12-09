@@ -12,7 +12,9 @@ namespace Pelitarjoukset
         public MainMenu()
         {
             InitializeComponent();
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("Pelitarjoukset/1.0");
+
+            // rajapinta ilmeisesti vaatii ns. request headerin? se luodaan tässä
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Pelitarjoukset/1.0"); 
         }
 
         private async void buttonSearch_Click(object sender, EventArgs e)
@@ -25,34 +27,13 @@ namespace Pelitarjoukset
 
             var gameInfoString = gameInfo?.ToString();
 
-            UpdateGameList();
-
-            //label1.Text = gameInfo?[0].SteamAppID;
-
-            //var search = textBoxSearch.Text.Trim();
-            //var title = Uri.EscapeDataString(search);
-            //var endpoint = new Uri(
-            //    $"https://www.cheapshark.com/api/1.0/games?title={title}");
-
-            //using var response = await client.GetAsync(endpoint);
-            //var body = await response.Content.ReadAsStringAsync();
-
-            //MessageBox.Show(
-            //    $"Requested URL: {response.RequestMessage?.RequestUri}\n" +
-            //    $"Status: {(int)response.StatusCode} {response.StatusCode}\n" +
-            //    $"Response body: {body}");
-
-            //if (!response.IsSuccessStatusCode)
-            //    return;
-
-            // Deserialize body only after confirming the request succeeded.
-
+            UpdateGameList(); //alustaa ja luo pelien kuvia ja nimiä varten kokoelman paneeleja
         }
         private void UpdateGameList()
         {
             for (int i = 0; i < gameInfo.Count(); i++)
             {
-                // create panel
+                // luo paneeli
                 Panel panel;
                 panel = new Panel();
                 panel.Name = String.Format("PnlGame{0}", gameInfo[i].GameID);
@@ -60,7 +41,7 @@ namespace Pelitarjoukset
                 panel.Size = new Size(125, 205);
                 panel.Margin = new Padding(10);
                 panel.Tag = gameInfo[i].GameID;
-                // plus label for each panel
+                // plus label jokaiselle paneelille
                 Label label;
                 label = new Label();
                 label.Name = String.Format("LblGame{0}", gameInfo[i].InternalName);
@@ -71,7 +52,7 @@ namespace Pelitarjoukset
                 flowLayoutPanel1.Controls.Add(panel);
                 flowLayoutPanel1.Controls.Add(label);
 
-                // create picturebox
+                // luo picturebox
                 PictureBox picBox;
                 picBox = new PictureBox();
                 picBox.Name = String.Format("PbGameImage{0}", gameInfo[i].GameID);
@@ -79,10 +60,22 @@ namespace Pelitarjoukset
                 picBox.Location = new Point(12, 10);
                 picBox.SizeMode = PictureBoxSizeMode.Zoom;
 
+                picBox.Tag = gameInfo[i].GameID;
+
+                picBox.Click += pictureBox_Click;
+
                 picBox.ImageLocation = gameInfo[i].Thumb;
                 panel.Controls.Add(picBox);
+            }
+        }
+        private void pictureBox_Click(object sender, EventArgs e)
+        {
+            if (sender is PictureBox pictureBox && pictureBox.Tag is string gameIdString) // jos MOLEMMAT ehdot pitävät paikkansa
+            {
+                int gameId = Convert.ToInt32(gameIdString);
 
-                picBox.Tag = gameInfo[i].GameID;
+                GameForm gForm = new(gameId);
+                gForm.Show();
             }
         }
     }
