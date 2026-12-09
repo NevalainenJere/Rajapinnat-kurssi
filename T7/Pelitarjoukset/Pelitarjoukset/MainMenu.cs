@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.ComponentModel;
+using System.Net;
 using System.Text.Json;
 
 namespace Pelitarjoukset
@@ -20,7 +21,7 @@ namespace Pelitarjoukset
             var endpoint = new Uri("https://www.cheapshark.com/api/1.0/games?title=" + textBoxSearch.Text.ToLower());
             using var response = await client.GetAsync(endpoint);
             var json = await response.Content.ReadAsStringAsync();
-            var gameInfo = JsonSerializer.Deserialize<Properties[]>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            gameInfo = JsonSerializer.Deserialize<Properties[]>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
             var gameInfoString = gameInfo?.ToString();
 
@@ -51,14 +52,28 @@ namespace Pelitarjoukset
         {
             for (int i = 0; i < gameInfo.Count(); i++)
             {
+                // create panel
                 Panel panel;
                 panel = new Panel();
-                panel.Name = String.Format("PnlMovie{0}", gameInfo[i].GameID);
+                panel.Name = String.Format("PnlGame{0}", gameInfo[i].GameID);
                 panel.BackColor = Color.White;
                 panel.Size = new Size(125, 205);
                 panel.Margin = new Padding(10);
                 panel.Tag = gameInfo[i].GameID;
                 flowLayoutPanel1.Controls.Add(panel);
+
+                // create picturebox
+                PictureBox picBox;
+                picBox = new PictureBox();
+                picBox.Name = String.Format("PbGameImage{0}", gameInfo[i].GameID);
+                picBox.Size = new Size(100, 148);
+                picBox.Location = new Point(12, 10);
+                picBox.SizeMode = PictureBoxSizeMode.Zoom;
+
+                picBox.ImageLocation = gameInfo[i].Thumb;
+                panel.Controls.Add(picBox);
+
+                picBox.Tag = gameInfo[i].GameID;
             }
         }
     }
