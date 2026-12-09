@@ -60,7 +60,16 @@ namespace Pelitarjoukset
                 panel.Size = new Size(125, 205);
                 panel.Margin = new Padding(10);
                 panel.Tag = gameInfo[i].GameID;
+                // plus label for each panel
+                Label label;
+                label = new Label();
+                label.Name = String.Format("LblGame{0}", gameInfo[i].InternalName);
+                label.Text = gameInfo[i].External;
+                label.Size = new Size(100, 100);
+                label.Location = new Point(14, 12);
+
                 flowLayoutPanel1.Controls.Add(panel);
+                flowLayoutPanel1.Controls.Add(label);
 
                 // create picturebox
                 PictureBox picBox;
