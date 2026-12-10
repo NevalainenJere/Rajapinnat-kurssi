@@ -41,7 +41,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(74, 87);
+            label1.Location = new Point(74, 45);
             label1.Name = "label1";
             label1.Size = new Size(58, 20);
             label1.TabIndex = 0;
@@ -50,7 +50,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(74, 134);
+            label2.Location = new Point(74, 111);
             label2.Name = "label2";
             label2.Size = new Size(58, 20);
             label2.TabIndex = 0;
@@ -68,7 +68,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(74, 229);
+            label4.Location = new Point(74, 247);
             label4.Name = "label4";
             label4.Size = new Size(58, 20);
             label4.TabIndex = 0;
@@ -77,7 +77,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(74, 279);
+            label5.Location = new Point(74, 313);
             label5.Name = "label5";
             label5.Size = new Size(58, 20);
             label5.TabIndex = 0;
@@ -86,7 +86,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(74, 324);
+            label6.Location = new Point(74, 387);
             label6.Name = "label6";
             label6.Size = new Size(58, 20);
             label6.TabIndex = 0;
