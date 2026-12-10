@@ -34,7 +34,6 @@
             label4 = new Label();
             label5 = new Label();
             label6 = new Label();
-            label7 = new Label();
             pictureBoxGame = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBoxGame).BeginInit();
             SuspendLayout();
@@ -60,7 +59,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(74, 182);
+            label3.Location = new Point(74, 180);
             label3.Name = "label3";
             label3.Size = new Size(58, 20);
             label3.TabIndex = 0;
@@ -69,7 +68,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(74, 228);
+            label4.Location = new Point(74, 229);
             label4.Name = "label4";
             label4.Size = new Size(58, 20);
             label4.TabIndex = 0;
@@ -78,7 +77,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(74, 272);
+            label5.Location = new Point(74, 279);
             label5.Name = "label5";
             label5.Size = new Size(58, 20);
             label5.TabIndex = 0;
@@ -87,20 +86,11 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(74, 359);
+            label6.Location = new Point(74, 324);
             label6.Name = "label6";
             label6.Size = new Size(58, 20);
             label6.TabIndex = 0;
-            label6.Text = "LABEL7";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(74, 316);
-            label7.Name = "label7";
-            label7.Size = new Size(58, 20);
-            label7.TabIndex = 0;
-            label7.Text = "LABEL6";
+            label6.Text = "LABEL6";
             // 
             // pictureBoxGame
             // 
@@ -116,7 +106,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(pictureBoxGame);
-            Controls.Add(label7);
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(label4);
@@ -140,7 +129,6 @@
         private Label label4;
         private Label label5;
         private Label label6;
-        private Label label7;
         private PictureBox pictureBoxGame;
     }
 }

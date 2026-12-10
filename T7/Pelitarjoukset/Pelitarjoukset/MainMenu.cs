@@ -72,10 +72,23 @@ namespace Pelitarjoukset
         {
             if (sender is PictureBox pictureBox && pictureBox.Tag is string gameIdString) // jos MOLEMMAT ehdot pitävät paikkansa
             {
+                Properties? gameInfoSend = null; // yksittäinen properties, ei luettelo ([])
                 int gameId = Convert.ToInt32(gameIdString);
 
-                GameForm gForm = new(gameInfo, gameId);
-                gForm.Show();
+                foreach (var game in gameInfo)
+                {
+                    if (game.GameID == gameIdString)
+                    {
+                        gameInfoSend = game;
+                        break;
+                    }
+                }
+
+                if (gameInfoSend is not null)
+                {
+                    GameForm gForm = new(gameInfoSend, gameId);
+                    gForm.Show();
+                }
             }
         }
     }
