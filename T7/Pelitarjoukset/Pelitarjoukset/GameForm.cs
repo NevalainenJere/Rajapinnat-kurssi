@@ -12,6 +12,8 @@ namespace Pelitarjoukset
     public partial class GameForm : Form
     {
         Deal[] gameLookupInfo;
+        Deal gameLookupInfoSpecific;
+        Properties gameInfo;
         int gameId;
         public GameForm(Properties gameInfo, int gameId)
         {
@@ -27,6 +29,14 @@ namespace Pelitarjoukset
             var response = await request.Content.ReadAsStringAsync();
             gameLookupInfo = JsonSerializer.Deserialize<Deal[]>(response);
 
+            foreach (var deal in gameLookupInfo)
+            {
+                if (deal.dealID == gameInfo.CheapestDealID) ;
+                {
+                    gameLookupInfoSpecific = deal;
+                }
+            }
+
         }
         public void GameInfoRetrieve(Properties gameInfo, int gameId)
         {
@@ -37,7 +47,7 @@ namespace Pelitarjoukset
             label3.Text = gameInfo.CheapestDealID + " ('CheapestDealID') ";
             label4.Text = gameInfo.GameID + " ('GameID') ";
             label5.Text = gameInfo.SteamAppID + " ('SteamAppID') ";
-            label6.Text = gameInfo.InternalName + " ('InternalName') ";
+            label6.Text = gameInfo.InternalName + " ('InternalName') " + gameLookupInfoSpecific.storeID;
 
 
 
