@@ -21,9 +21,9 @@ namespace Pelitarjoukset
         {
             string search = textBoxSearch.Text.ToLower();
             var endpoint = new Uri("https://www.cheapshark.com/api/1.0/games?title=" + textBoxSearch.Text.ToLower());
-            using var response = await client.GetAsync(endpoint);
-            var json = await response.Content.ReadAsStringAsync();
-            gameInfo = JsonSerializer.Deserialize<Properties[]>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            using var request = await client.GetAsync(endpoint);
+            var response = await request.Content.ReadAsStringAsync();
+            gameInfo = JsonSerializer.Deserialize<Properties[]>(response, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
             var gameInfoString = gameInfo?.ToString();
 

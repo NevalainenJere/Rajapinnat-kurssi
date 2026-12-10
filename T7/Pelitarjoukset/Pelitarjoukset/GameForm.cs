@@ -4,16 +4,28 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
+using System.Text.Json;
 using System.Windows.Forms;
 
 namespace Pelitarjoukset
 {
     public partial class GameForm : Form
     {
+        Deal[] gameLookupInfo;
+        int gameId;
         public GameForm(Properties gameInfo, int gameId)
         {
             InitializeComponent();
             GameInfoRetrieve(gameInfo, gameId);
+
+        }
+        public async void GameLookupRequest()
+        {
+            var endpoint = "https://www.cheapshark.com/api/1.0/games?id=" + gameId.ToString();
+            var client = new HttpClient();
+            var request = await client.GetAsync(endpoint);
+            var response = await request.Content.ReadAsStringAsync();
+            gameLookupInfo = JsonSerializer.Deserialize<Deal[]>(response);
 
         }
         public void GameInfoRetrieve(Properties gameInfo, int gameId)
