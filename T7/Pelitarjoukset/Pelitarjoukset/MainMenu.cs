@@ -74,7 +74,7 @@ namespace Pelitarjoukset
             {
                 int gameId = Convert.ToInt32(gameIdString);
 
-                GameForm gForm = new(gameId);
+                GameForm gForm = new(gameInfo, gameId);
                 gForm.Show();
             }
         }

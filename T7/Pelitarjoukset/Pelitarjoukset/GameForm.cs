@@ -10,9 +10,15 @@ namespace Pelitarjoukset
 {
     public partial class GameForm : Form
     {
-        public GameForm(int gameId)
+        public GameForm(Properties[] gameInfo, int gameId)
         {
             InitializeComponent();
+            GameInfoRetrieve(gameId);
+
+        }
+        public void GameInfoRetrieve(int gameId)
+        {
+      
         }
     }
 }
