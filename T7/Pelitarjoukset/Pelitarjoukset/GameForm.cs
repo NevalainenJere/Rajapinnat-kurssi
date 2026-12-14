@@ -29,7 +29,7 @@ namespace Pelitarjoukset
             GameInfoRetrieve(gameInfo, gameId);
 
         }
-        public async void GameLookupRequest(int gameId)
+        public async Task GameLookupRequest(int gameId)
         {
             var endpoint = "https://www.cheapshark.com/api/1.0/games?id=" + gameId.ToString();
             var request = await client.GetAsync(endpoint);
@@ -39,7 +39,7 @@ namespace Pelitarjoukset
             StoreLookupRequest(gameId);
 
         }
-        public async void StoreLookupRequest(int gameId)
+        public async Task StoreLookupRequest(int gameId)
         {
             var endpoint = "https://www.cheapshark.com/api/1.0/stores";
             var request = await client.GetAsync(endpoint);
