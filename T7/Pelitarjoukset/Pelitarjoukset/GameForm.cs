@@ -25,10 +25,13 @@ namespace Pelitarjoukset
 
             client.DefaultRequestHeaders.UserAgent.ParseAdd("Pelitarjoukset/1.0");
 
-            GameLookupRequest(gameId);
-            GameInfoRetrieve(gameInfo, gameId);
-
+            Load += async (_, _) =>
+            {
+                await GameLookupRequest(gameId);
+                GameInfoRetrieve(gameInfo, gameId);
+            };
         }
+
         public async Task GameLookupRequest(int gameId)
         {
             var endpoint = "https://www.cheapshark.com/api/1.0/games?id=" + gameId.ToString();
@@ -36,9 +39,9 @@ namespace Pelitarjoukset
             var response = await request.Content.ReadAsStringAsync();
             gameLookupInfo = JsonSerializer.Deserialize<GameLookupInfo>(response);
 
-            StoreLookupRequest(gameId);
-
+            await StoreLookupRequest(gameId);
         }
+
         public async Task StoreLookupRequest(int gameId)
         {
             var endpoint = "https://www.cheapshark.com/api/1.0/stores";
