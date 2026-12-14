@@ -6,34 +6,52 @@ using System.Drawing;
 using System.Text;
 using System.Text.Json;
 using System.Windows.Forms;
+using static System.Net.WebRequestMethods;
 
 namespace Pelitarjoukset
 {
     public partial class GameForm : Form
     {
-        Deal[] gameLookupInfo;
+        GameLookupInfo gameLookupInfo;
+        Store[] storeLookupInfo;
         Deal gameLookupInfoSpecific;
         Properties gameInfo;
-        int gameId;
+        //int gameId;
+        string storeName;
+        private static readonly HttpClient client = new();
         public GameForm(Properties gameInfo, int gameId)
         {
             InitializeComponent();
+
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Pelitarjoukset/1.0");
+
+            GameLookupRequest(gameId);
             GameInfoRetrieve(gameInfo, gameId);
 
         }
-        public async void GameLookupRequest()
+        public async void GameLookupRequest(int gameId)
         {
             var endpoint = "https://www.cheapshark.com/api/1.0/games?id=" + gameId.ToString();
-            var client = new HttpClient();
             var request = await client.GetAsync(endpoint);
             var response = await request.Content.ReadAsStringAsync();
-            gameLookupInfo = JsonSerializer.Deserialize<Deal[]>(response);
+            gameLookupInfo = JsonSerializer.Deserialize<GameLookupInfo>(response);
 
-            foreach (var deal in gameLookupInfo)
+            StoreLookupRequest(gameId);
+
+        }
+        public async void StoreLookupRequest(int gameId)
+        {
+            var endpoint = "https://www.cheapshark.com/api/1.0/stores";
+            var request = await client.GetAsync(endpoint);
+            var response = await request.Content.ReadAsStringAsync();
+            storeLookupInfo = JsonSerializer.Deserialize<Store[]>(response);
+
+
+            foreach (var store in storeLookupInfo)
             {
-                if (deal.dealID == gameInfo.CheapestDealID) ;
+                if (store.storeID == gameLookupInfo.deals[0].storeID)
                 {
-                    gameLookupInfoSpecific = deal;
+                    storeName = store.storeName;
                 }
             }
 
@@ -42,12 +60,12 @@ namespace Pelitarjoukset
         {
             pictureBoxGame.ImageLocation = gameInfo.Thumb;
 
-            label1.Text = gameInfo.External + " ('External') ";
-            label2.Text = gameInfo.Cheapest + " ('Cheapest') ";
-            label3.Text = gameInfo.CheapestDealID + " ('CheapestDealID') ";
-            label4.Text = gameInfo.GameID + " ('GameID') ";
-            label5.Text = gameInfo.SteamAppID + " ('SteamAppID') ";
-            label6.Text = gameInfo.InternalName + " ('InternalName') " + gameLookupInfoSpecific.storeID;
+            label1.Text = "Game name: " + gameInfo.External;
+            label2.Text = "Cheapest price: " + gameInfo.Cheapest;
+            label3.Text = "Store with cheapest price: " + storeName; ;
+            label4.Text = "Game id: " + gameInfo.GameID;
+            label5.Text = "SteamAppId: " + gameInfo.SteamAppID;
+            //label6.Text = gameInfo.InternalName + " ('InternalName') " + gameLookupInfoSpecific.storeID;
 
 
 
