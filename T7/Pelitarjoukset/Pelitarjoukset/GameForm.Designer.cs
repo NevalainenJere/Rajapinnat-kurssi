@@ -43,7 +43,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(74, 45);
+            label1.Location = new Point(73, 46);
             label1.Name = "label1";
             label1.Size = new Size(58, 20);
             label1.TabIndex = 0;
@@ -52,7 +52,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(74, 111);
+            label2.Location = new Point(73, 112);
             label2.Name = "label2";
             label2.Size = new Size(58, 20);
             label2.TabIndex = 0;
@@ -61,7 +61,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(74, 180);
+            label3.Location = new Point(73, 181);
             label3.Name = "label3";
             label3.Size = new Size(58, 20);
             label3.TabIndex = 0;
@@ -70,7 +70,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(74, 247);
+            label4.Location = new Point(73, 248);
             label4.Name = "label4";
             label4.Size = new Size(58, 20);
             label4.TabIndex = 0;
@@ -79,7 +79,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(74, 313);
+            label5.Location = new Point(73, 314);
             label5.Name = "label5";
             label5.Size = new Size(58, 20);
             label5.TabIndex = 0;
@@ -88,7 +88,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(74, 387);
+            label6.Location = new Point(73, 382);
             label6.Name = "label6";
             label6.Size = new Size(58, 20);
             label6.TabIndex = 0;
@@ -99,14 +99,16 @@
             pictureBoxGame.Location = new Point(557, 135);
             pictureBoxGame.Name = "pictureBoxGame";
             pictureBoxGame.Size = new Size(198, 198);
+            pictureBoxGame.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBoxGame.TabIndex = 1;
             pictureBoxGame.TabStop = false;
             // 
             // pictureBoxStoreLogo
             // 
-            pictureBoxStoreLogo.Location = new Point(12, 231);
+            pictureBoxStoreLogo.Location = new Point(319, 112);
             pictureBoxStoreLogo.Name = "pictureBoxStoreLogo";
-            pictureBoxStoreLogo.Size = new Size(56, 53);
+            pictureBoxStoreLogo.Size = new Size(100, 100);
+            pictureBoxStoreLogo.SizeMode = PictureBoxSizeMode.AutoSize;
             pictureBoxStoreLogo.TabIndex = 2;
             pictureBoxStoreLogo.TabStop = false;
             // 

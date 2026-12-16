@@ -23,6 +23,7 @@ namespace Pelitarjoukset
         public GameForm(Properties gameInfo, int gameId)
         {
             InitializeComponent();
+            LabelTextInitializer();
 
             client.DefaultRequestHeaders.UserAgent.ParseAdd("Pelitarjoukset/1.0");
 
@@ -56,7 +57,7 @@ namespace Pelitarjoukset
                 if (store.storeID == gameLookupInfo.deals[0].storeID)
                 {
                     storeName = store.storeName;
-                    storeImageLocation = store.images.logo;
+                    storeImageLocation = "https://www.cheapshark.com" + store.images.logo;
                 }
             }
         }
@@ -66,14 +67,20 @@ namespace Pelitarjoukset
             pictureBoxStoreLogo.ImageLocation = storeImageLocation;
 
             label1.Text = "Game name: " + gameInfo.External;
-            label2.Text = "Original price: " + gameLookupInfo.deals[0].retailPrice;
+            label2.Text = "Retail price: " + gameLookupInfo.deals[0].retailPrice;
             label3.Text = "Cheapest price: " + gameInfo.Cheapest;
             label4.Text = "Store with cheapest price: " + storeName;
             label5.Text = "Game id: " + gameInfo.GameID;
             label6.Text = "SteamAppId: " + gameInfo.SteamAppID;
-
-
-
+        }
+        public void LabelTextInitializer()
+        {
+            label1.Text = null;
+            label2.Text = null;
+            label3.Text = null;
+            label4.Text = null;
+            label5.Text = null;
+            label6.Text = null;
         }
     }
 }
