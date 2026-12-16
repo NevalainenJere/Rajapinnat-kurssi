@@ -18,6 +18,7 @@ namespace Pelitarjoukset
         Properties gameInfo;
         //int gameId;
         string storeName;
+        string storeImageLocation;
         private static readonly HttpClient client = new();
         public GameForm(Properties gameInfo, int gameId)
         {
@@ -34,7 +35,7 @@ namespace Pelitarjoukset
 
         public async Task GameLookupRequest(int gameId)
         {
-            var endpoint = "https://www.cheapshark.com/api/1.0/games?id=" + gameId.ToString();
+            var endpoint = "https://www.cheapshark.com/api/1.0/games?id=" + gameId;
             var request = await client.GetAsync(endpoint);
             var response = await request.Content.ReadAsStringAsync();
             gameLookupInfo = JsonSerializer.Deserialize<GameLookupInfo>(response);
@@ -55,20 +56,21 @@ namespace Pelitarjoukset
                 if (store.storeID == gameLookupInfo.deals[0].storeID)
                 {
                     storeName = store.storeName;
+                    storeImageLocation = store.images.logo;
                 }
             }
-
         }
         public void GameInfoRetrieve(Properties gameInfo, int gameId)
         {
             pictureBoxGame.ImageLocation = gameInfo.Thumb;
+            pictureBoxStoreLogo.ImageLocation = storeImageLocation;
 
             label1.Text = "Game name: " + gameInfo.External;
-            label2.Text = "Cheapest price: " + gameInfo.Cheapest;
-            label3.Text = "Store with cheapest price: " + storeName; ;
-            label4.Text = "Game id: " + gameInfo.GameID;
-            label5.Text = "SteamAppId: " + gameInfo.SteamAppID;
-            //label6.Text = gameInfo.InternalName + " ('InternalName') " + gameLookupInfoSpecific.storeID;
+            label2.Text = "Original price: " + gameLookupInfo.deals[0].retailPrice;
+            label3.Text = "Cheapest price: " + gameInfo.Cheapest;
+            label4.Text = "Store with cheapest price: " + storeName;
+            label5.Text = "Game id: " + gameInfo.GameID;
+            label6.Text = "SteamAppId: " + gameInfo.SteamAppID;
 
 
 

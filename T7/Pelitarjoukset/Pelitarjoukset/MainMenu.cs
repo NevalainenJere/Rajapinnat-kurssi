@@ -33,6 +33,7 @@ namespace Pelitarjoukset
         {
             for (int i = 0; i < gameInfo.Count(); i++)
             {
+
                 // luo paneeli
                 Panel panel;
                 panel = new Panel();
