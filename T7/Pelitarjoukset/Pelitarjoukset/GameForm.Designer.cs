@@ -35,9 +35,7 @@
             label5 = new Label();
             label6 = new Label();
             pictureBoxGame = new PictureBox();
-            pictureBoxStoreLogo = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBoxGame).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxStoreLogo).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -103,21 +101,11 @@
             pictureBoxGame.TabIndex = 1;
             pictureBoxGame.TabStop = false;
             // 
-            // pictureBoxStoreLogo
-            // 
-            pictureBoxStoreLogo.Location = new Point(319, 112);
-            pictureBoxStoreLogo.Name = "pictureBoxStoreLogo";
-            pictureBoxStoreLogo.Size = new Size(100, 100);
-            pictureBoxStoreLogo.SizeMode = PictureBoxSizeMode.AutoSize;
-            pictureBoxStoreLogo.TabIndex = 2;
-            pictureBoxStoreLogo.TabStop = false;
-            // 
             // GameForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(pictureBoxStoreLogo);
             Controls.Add(pictureBoxGame);
             Controls.Add(label6);
             Controls.Add(label5);
@@ -130,7 +118,6 @@
             Name = "GameForm";
             Text = "GameForm";
             ((System.ComponentModel.ISupportInitialize)pictureBoxGame).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxStoreLogo).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -144,6 +131,5 @@
         private Label label5;
         private Label label6;
         private PictureBox pictureBoxGame;
-        private PictureBox pictureBoxStoreLogo;
     }
 }

@@ -16,9 +16,12 @@ namespace Pelitarjoukset
         Store[] storeLookupInfo;
         Deal gameLookupInfoSpecific;
         Properties gameInfo;
+        DealInfo dealLookupInfo;
         //int gameId;
         string storeName;
         string storeImageLocation;
+        string cheapestPriceEver;
+        string cheapestPriceEverDate;
         private static readonly HttpClient client = new();
         public GameForm(Properties gameInfo, int gameId)
         {
@@ -60,18 +63,28 @@ namespace Pelitarjoukset
                     storeImageLocation = "https://www.cheapshark.com" + store.images.logo;
                 }
             }
+            await DealLookupRequest();
+        }
+        public async Task DealLookupRequest()
+        {
+            var endpoint = "https://www.cheapshark.com/api/1.0/deals?id=" + gameLookupInfo.deals[0].dealID;
+            var request = await client.GetAsync(endpoint);
+            var response = await request.Content.ReadAsStringAsync();
+            dealLookupInfo = JsonSerializer.Deserialize<DealInfo>(response);
+
+            cheapestPriceEver = dealLookupInfo.CheapestPrice.Price;
+            cheapestPriceEverDate = dealLookupInfo.CheapestPrice.Date.ToString();
         }
         public void GameInfoRetrieve(Properties gameInfo, int gameId)
         {
             pictureBoxGame.ImageLocation = gameInfo.Thumb;
-            pictureBoxStoreLogo.ImageLocation = storeImageLocation;
 
             label1.Text = "Game name: " + gameInfo.External;
             label2.Text = "Retail price: " + gameLookupInfo.deals[0].retailPrice;
             label3.Text = "Cheapest price: " + gameInfo.Cheapest;
             label4.Text = "Store with cheapest price: " + storeName;
-            label5.Text = "Game id: " + gameInfo.GameID;
-            label6.Text = "SteamAppId: " + gameInfo.SteamAppID;
+            label5.Text = "Cheapest price ever: " + cheapestPriceEver;
+            label6.Text = "Game ID: " + gameInfo.GameID;
         }
         public void LabelTextInitializer()
         {

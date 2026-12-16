@@ -12,9 +12,10 @@ namespace Pelitarjoukset
         public MainMenu()
         {
             InitializeComponent();
+            AcceptButton = buttonSearch;
 
             // rajapinta ilmeisesti vaatii ns. request headerin? se luodaan tässä
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("Pelitarjoukset/1.0"); 
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Pelitarjoukset/1.0");
         }
 
         private async void buttonSearch_Click(object sender, EventArgs e)
@@ -31,6 +32,13 @@ namespace Pelitarjoukset
         }
         private void UpdateGameList()
         {
+            while (flowLayoutPanel1.Controls.Count > 0)
+            {
+                var oldControl = flowLayoutPanel1.Controls[0];
+                flowLayoutPanel1.Controls.RemoveAt(0);
+                oldControl.Dispose();
+            }
+
             for (int i = 0; i < gameInfo.Count(); i++)
             {
                 // luo paneeli
